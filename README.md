@@ -1,6 +1,6 @@
-# VPN & Proxy Detection: public data sample, 2026-11-22
+# VPN & Proxy Detection: public data sample, 2026-12-03
 
-A sample of the bulk data files, with the same columns as the paid ranges and points files, in CSV, NDJSON and Parquet. It holds 197 IPv4 rows drawn from the 2026-11-22 build. The full files come with the paid plans: from Pro, the network table as CSV, zstd CSV or NDJSON; from Business, every file of both tables, Parquet and MMDB included.
+A sample of the bulk data files, with the same columns as the paid ranges and points files, in CSV, NDJSON and Parquet. It holds 197 IPv4 rows drawn from the 2026-12-03 build. The full files come with the paid plans: from Pro, the network table as CSV, zstd CSV or NDJSON; from Business, every file of both tables, Parquet and MMDB included.
 
 | Classification | Rows |
 | --- | --- |
@@ -19,8 +19,8 @@ A sample of the bulk data files, with the same columns as the paid ranges and po
 
 ## Files
 
-- `wxa_vpn_sample_ranges_20261122.csv`, `.ndjson` and `.parquet`: the same rows in each encoding.
-- `wxa_vpn_sample_points_20261122.csv` and `.parquet`: header and schema only.
+- `wxa_vpn_sample_ranges_20261203.csv`, `.ndjson` and `.parquet`: the same rows in each encoding.
+- `wxa_vpn_sample_points_20261203.csv` and `.parquet`: header and schema only.
 - `manifest.json`: row counts and the md5, sha1, sha256 and sha512 checksum of each file.
 
 ## Ranges columns
@@ -59,6 +59,7 @@ A sample of the bulk data files, with the same columns as the paid ranges and po
 | `is_known_bot` | boolean | Whether the IP is on one of the address lists that bot operators publish for their own bots. A range the operator also lists for a service that runs its customers' code is left out. It says who publishes the address, not whether its traffic is wanted; it is not a risk flag. |
 | `bot_operator` | string or empty | The operator that publishes that list, for example `google`. Empty when `is_known_bot` is false. |
 | `bot_types` | list of strings | What the operator says those bots are for, for example `search` (a JSON array in CSV). Empty when `is_known_bot` is false. |
+| `classification` | string | What our own enumeration saw the IP as: `residential_proxy`, or `isp_proxy` when it was seen exiting from a seller's ISP-proxy product (a static proxy on an internet provider's address block). |
 
 ## Plans and docs
 
